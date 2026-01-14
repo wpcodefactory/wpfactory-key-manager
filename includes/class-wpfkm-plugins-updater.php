@@ -8,7 +8,7 @@
  * @author  Algoritmika Ltd.
  */
 
-use \YahnisElsts\PluginUpdateChecker\v5\PucFactory;
+use \YahnisElsts\PluginUpdateChecker\v5p6\PucFactory;
 
 defined( 'ABSPATH' ) || exit;
 
