@@ -8,6 +8,10 @@
 * `Fixed` for any bug fixes.
 * `Security` in case of vulnerabilities
 
+## [1.0.8] - 2026-01-14
+### Changed
+* Updated library plugin-update-checker from 5.4 to 5.6
+
 ## [1.0.7] - 2025-03-11
 ### Changed
 * Namespace from `v5\PucFactory` to `v5p4\PucFactory` so it won't conflict with other plugins loading possible older versions of Puc.
