@@ -6,11 +6,11 @@
 * `Deprecated` for soon-to-be removed features.
 * `Removed` for now removed features.
 * `Fixed` for any bug fixes.
-* `Security` in case of vulnerabilities
+* `Security` in case of vulnerabilities.
 
 ## [1.0.8] - 2026-01-14
 ### Changed
-* Updated library plugin-update-checker from 5.4 to 5.6
+* Updated library `plugin-update-checker` from 5.4 to 5.6.
 
 ## [1.0.7] - 2025-03-11
 ### Changed
