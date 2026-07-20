@@ -141,7 +141,7 @@ if ( ! class_exists( 'WPFKM_Plugins_Updater' ) ) :
 		function add_updater( $item_slug, $item_file_path, $is_plugin = true ) {
 
 			// Build update checker
-			$updater_url                         = WPFKM_UPDATE_SERVER . '/?alg_update_action=get_metadata&alg_update_slug=' . $item_slug;
+			$updater_url = WPFKM_UPDATE_SERVER . '/?alg_update_action=get_metadata&alg_update_slug=' . $item_slug;
 
 			$this->update_checkers[ $item_slug ] = PucFactory::buildUpdateChecker( $updater_url, $item_file_path, $item_slug );
 
@@ -165,26 +165,26 @@ if ( ! class_exists( 'WPFKM_Plugins_Updater' ) ) :
 
 		}
 
-			/**
-			 * add_updater_request_options.
-			 *
-			 * @version 1.0.9
-			 * @since   1.0.9
-			 *
-			 * @param array $options Request options.
-			 *
-			 * @return array
-			 */
-			function add_updater_request_options( $options ) {
-				$options['timeout'] = max( (int) $options['timeout'], 10 );
+		/**
+		 * add_updater_request_options.
+		 *
+		 * @version 1.0.9
+		 * @since   1.0.9
+		 *
+		 * @param   array  $options  Request options.
+		 *
+		 * @return array
+		 */
+		function add_updater_request_options( $options ) {
+			$options['timeout'] = max( (int) $options['timeout'], 10 );
 
-				return $options;
-			}
+			return $options;
+		}
 
 		/**
 		 * get_plugin_file_from_slug.
 		 *
-		 * @version 1.0.9
+		 * @version 1.0.0
 		 * @since   1.0.0
 		 */
 		function get_plugin_file_from_slug( $plugin_slug ) {

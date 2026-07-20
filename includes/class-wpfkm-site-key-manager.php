@@ -81,7 +81,7 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 		 * @version 1.0.9
 		 * @since   1.0.9
 		 *
-		 * @param string $item_slug Item slug.
+		 * @param   string  $item_slug  Item slug.
 		 *
 		 * @return bool
 		 */
@@ -115,8 +115,8 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 		/**
 		 * update_item_list.
 		 *
-		 * @version 1.0.9
-		 * @since   1.0.0
+		 * @version       1.0.9
+		 * @since         1.0.0
 		 *
 		 * @todo    (dev) add "Item list successfully updated" message
 		 */
@@ -136,8 +136,8 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 		/**
 		 * set_item_site_key.
 		 *
-		 * @version 1.0.9
-		 * @since   1.0.0
+		 * @version       1.0.9
+		 * @since         1.0.0
 		 *
 		 * @todo    (dev) All items: `wpfactory_key_manager()->plugins_updater->update_checkers[ $item_slug ]->checkForUpdates();`?
 		 */
@@ -162,8 +162,8 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 				if ( ! isset( $_POST['alg_item_slug'] ) ) {
 					return;
 				}
-				$item_slug          = sanitize_text_field( wp_unslash( $_POST['alg_item_slug'] ) );
-				$site_key           = sanitize_text_field( wp_unslash( $_POST['alg_site_key'] ) );
+				$item_slug = sanitize_text_field( wp_unslash( $_POST['alg_item_slug'] ) );
+				$site_key  = sanitize_text_field( wp_unslash( $_POST['alg_site_key'] ) );
 				if ( ! $this->is_allowed_item_slug( $item_slug ) ) {
 					return;
 				}
@@ -216,7 +216,7 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 				'wpfactory-key-manager' === sanitize_text_field( wp_unslash( $_GET['page'] ) ) &&
 				isset( $_GET['item_slug'] )
 			) {
-				$item_slug       = sanitize_text_field( wp_unslash( $_GET['item_slug'] ) );
+				$item_slug = sanitize_text_field( wp_unslash( $_GET['item_slug'] ) );
 				if ( ! $this->is_allowed_item_slug( $item_slug ) ) {
 					return;
 				}
@@ -345,7 +345,7 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 
 			ob_start();
 			if ( isset( $_GET['item_slug'] ) ) {
-				$item_slug       = sanitize_text_field( wp_unslash( $_GET['item_slug'] ) );
+				$item_slug = sanitize_text_field( wp_unslash( $_GET['item_slug'] ) );
 				if ( ! $this->is_allowed_item_slug( $item_slug ) ) {
 					$html = ob_get_contents();
 					ob_end_clean();
@@ -405,8 +405,8 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 		/**
 		 * output_admin_menu.
 		 *
-		 * @version 1.0.9
-		 * @since   1.0.0
+		 * @version       1.0.9
+		 * @since         1.0.0
 		 *
 		 * @todo    (dev) restyle
 		 */
@@ -478,7 +478,7 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 
 			// Sort by item name
 			usort( $table_data, function ( $a, $b ) {
-				return ( $a[1] == $b[1] ? 0 : ( $a[1] < $b[1] ? -1 : 1 ) );
+				return ( $a[1] == $b[1] ? 0 : ( $a[1] < $b[1] ? - 1 : 1 ) );
 			} );
 
 			if ( ! empty( $table_data ) ) {
