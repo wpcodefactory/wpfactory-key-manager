@@ -8,6 +8,12 @@
 * `Fixed` for any bug fixes.
 * `Security` in case of vulnerabilities.
 
+## [1.0.9] - 2026-07-20
+### Changed
+* Default HTTP timeout from 3 to 10.
+### Security
+* Security hardening.
+
 ## [1.0.8] - 2026-01-14
 ### Changed
 * Updated library `plugin-update-checker` from 5.4 to 5.6.

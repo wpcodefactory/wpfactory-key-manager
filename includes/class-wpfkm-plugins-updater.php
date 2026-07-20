@@ -2,7 +2,7 @@
 /**
  * WPFactory Key Manager - Plugins Updater Class
  *
- * @version 1.0.8
+ * @version 1.0.9
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -135,7 +135,7 @@ if ( ! class_exists( 'WPFKM_Plugins_Updater' ) ) :
 		/**
 		 * add_updater.
 		 *
-		 * @version 1.0.0
+		 * @version 1.0.9
 		 * @since   1.0.0
 		 */
 		function add_updater( $item_slug, $item_file_path, $is_plugin = true ) {
@@ -148,6 +148,10 @@ if ( ! class_exists( 'WPFKM_Plugins_Updater' ) ) :
 			// Query args
 			$updater_query_args_function = ( $is_plugin ? 'add_updater_query_args' : 'add_updater_query_args_theme' );
 			$this->update_checkers[ $item_slug ]->addQueryArgFilter( array( $this, $updater_query_args_function ) );
+			$this->update_checkers[ $item_slug ]->addFilter(
+				( $is_plugin ? 'request_info_options' : 'request_update_options' ),
+				array( $this, 'add_updater_request_options' )
+			);
 
 			// Remove (some) scheduler actions
 			if ( apply_filters( 'wpfactory_helper_remove_actions', true ) && isset( $this->update_checkers[ $item_slug ]->scheduler ) ) {
@@ -161,10 +165,26 @@ if ( ! class_exists( 'WPFKM_Plugins_Updater' ) ) :
 
 		}
 
+			/**
+			 * add_updater_request_options.
+			 *
+			 * @version 1.0.9
+			 * @since   1.0.9
+			 *
+			 * @param array $options Request options.
+			 *
+			 * @return array
+			 */
+			function add_updater_request_options( $options ) {
+				$options['timeout'] = max( (int) $options['timeout'], 10 );
+
+				return $options;
+			}
+
 		/**
 		 * get_plugin_file_from_slug.
 		 *
-		 * @version 1.0.0
+		 * @version 1.0.9
 		 * @since   1.0.0
 		 */
 		function get_plugin_file_from_slug( $plugin_slug ) {

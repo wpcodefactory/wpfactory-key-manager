@@ -2,7 +2,7 @@
 /**
  * WPFactory Key Manager - Admin Site Key Manager
  *
- * @version 1.0.6
+ * @version 1.0.9
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -19,7 +19,7 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 		/**
 		 * Constructor.
 		 *
-		 * @version 1.0.1
+		 * @version 1.0.9
 		 * @since   1.0.0
 		 */
 		function __construct() {
@@ -36,65 +36,159 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 		}
 
 		/**
+		 * get_required_capability.
+		 *
+		 * @version 1.0.9
+		 * @since   1.0.9
+		 *
+		 * @return string
+		 */
+		function get_required_capability() {
+			return ( class_exists( 'WooCommerce' ) ? 'manage_woocommerce' : 'manage_options' );
+		}
+
+		/**
+		 * can_manage_site_keys.
+		 *
+		 * @version 1.0.9
+		 * @since   1.0.9
+		 *
+		 * @return bool
+		 */
+		function can_manage_site_keys() {
+			return current_user_can( $this->get_required_capability() );
+		}
+
+		/**
+		 * get_allowed_item_slugs.
+		 *
+		 * @version 1.0.9
+		 * @since   1.0.9
+		 *
+		 * @return array
+		 */
+		function get_allowed_item_slugs() {
+			if ( ! isset( wpfactory_key_manager()->plugins_updater ) ) {
+				return array();
+			}
+
+			return array_values( array_unique( (array) wpfactory_key_manager()->plugins_updater->items_to_update ) );
+		}
+
+		/**
+		 * is_allowed_item_slug.
+		 *
+		 * @version 1.0.9
+		 * @since   1.0.9
+		 *
+		 * @param string $item_slug Item slug.
+		 *
+		 * @return bool
+		 */
+		function is_allowed_item_slug( $item_slug ) {
+			return ( '' !== $item_slug && in_array( $item_slug, $this->get_allowed_item_slugs(), true ) );
+		}
+
+		/**
 		 * check_item_site_key.
 		 *
-		 * @version 1.0.0
+		 * @version 1.0.9
 		 * @since   1.0.0
 		 */
 		function check_item_site_key() {
-			if ( isset( $_GET['alg_check_item_site_key'] ) ) {
-				alg_wpcfh_check_site_key( $_GET['alg_check_item_site_key'] );
-				wp_safe_redirect( remove_query_arg( 'alg_check_item_site_key' ) );
-				exit;
+			if ( ! $this->can_manage_site_keys() || ! isset( $_GET['alg_check_item_site_key'] ) ) {
+				return;
 			}
+
+			check_admin_referer( 'wpfkm_check_item_site_key' );
+
+			$item_slug = sanitize_text_field( wp_unslash( $_GET['alg_check_item_site_key'] ) );
+			if ( ! $this->is_allowed_item_slug( $item_slug ) ) {
+				return;
+			}
+
+			alg_wpcfh_check_site_key( $item_slug );
+			wp_safe_redirect( remove_query_arg( array( 'alg_check_item_site_key', '_wpnonce' ) ) );
+			exit;
 		}
 
 		/**
 		 * update_item_list.
 		 *
-		 * @version 1.0.0
+		 * @version 1.0.9
 		 * @since   1.0.0
 		 *
 		 * @todo    (dev) add "Item list successfully updated" message
 		 */
 		function update_item_list() {
-			if ( isset( $_GET['alg_update_item_list'] ) ) {
-				do_action( 'alg_get_plugins_list' );
-				do_action( 'alg_get_themes_list' );
-				wp_safe_redirect( remove_query_arg( 'alg_update_item_list' ) );
-				exit;
+			if ( ! $this->can_manage_site_keys() || ! isset( $_GET['alg_update_item_list'] ) ) {
+				return;
 			}
+
+			check_admin_referer( 'wpfkm_update_item_list' );
+
+			do_action( 'alg_get_plugins_list' );
+			do_action( 'alg_get_themes_list' );
+			wp_safe_redirect( remove_query_arg( array( 'alg_update_item_list', '_wpnonce' ) ) );
+			exit;
 		}
 
 		/**
 		 * set_item_site_key.
 		 *
-		 * @version 1.0.6
+		 * @version 1.0.9
 		 * @since   1.0.0
 		 *
 		 * @todo    (dev) All items: `wpfactory_key_manager()->plugins_updater->update_checkers[ $item_slug ]->checkForUpdates();`?
 		 */
 		function set_item_site_key() {
+			if ( ! $this->can_manage_site_keys() ) {
+				return;
+			}
+
+			if ( ! isset( $_POST['alg_set_site_key'] ) && ! isset( $_POST['alg_set_site_key_all'] ) ) {
+				return;
+			}
+
+			if ( ! isset( $_POST['alg_site_key'] ) ) {
+				return;
+			}
+
+			check_admin_referer( 'wpfkm_set_site_key', 'wpfkm_nonce' );
 
 			if ( isset( $_POST['alg_set_site_key'] ) ) {
 
 				// Single item
-				$item_slug          = sanitize_text_field( $_POST['alg_item_slug'] );
-				$site_key           = sanitize_text_field( $_POST['alg_site_key'] );
+				if ( ! isset( $_POST['alg_item_slug'] ) ) {
+					return;
+				}
+				$item_slug          = sanitize_text_field( wp_unslash( $_POST['alg_item_slug'] ) );
+				$site_key           = sanitize_text_field( wp_unslash( $_POST['alg_site_key'] ) );
+				if ( ! $this->is_allowed_item_slug( $item_slug ) ) {
+					return;
+				}
+				if ( ! isset( wpfactory_key_manager()->plugins_updater->update_checkers[ $item_slug ] ) ) {
+					return;
+				}
 				$keys               = get_option( 'alg_site_keys', array() );
 				$keys[ $item_slug ] = $site_key;
 				update_option( 'alg_site_keys', $keys );
 				alg_wpcfh_check_site_key( $item_slug );
 				wpfactory_key_manager()->plugins_updater->update_checkers[ $item_slug ]->checkForUpdates();
+				wp_safe_redirect( remove_query_arg( array( 'alg_set_site_key', 'alg_set_site_key_all', '_wpnonce', 'wpfkm_nonce' ) ) );
+				exit;
 
 			} elseif ( isset( $_POST['alg_set_site_key_all'] ) ) {
 
 				// All items
-				$item_slugs = array_merge(
-					wpfactory_key_manager()->plugins_updater->plugins_to_update,
-					wpfactory_key_manager()->plugins_updater->themes_to_update,
-				);
-				$site_key   = sanitize_text_field( $_POST['alg_site_key'] );
+				$item_slugs = array_values( array_intersect(
+					array_merge(
+						wpfactory_key_manager()->plugins_updater->plugins_to_update,
+						wpfactory_key_manager()->plugins_updater->themes_to_update,
+					),
+					$this->get_allowed_item_slugs()
+				) );
+				$site_key   = sanitize_text_field( wp_unslash( $_POST['alg_site_key'] ) );
 				$keys       = get_option( 'alg_site_keys', array() );
 				foreach ( $item_slugs as $item_slug ) {
 					$keys[ $item_slug ] = $site_key;
@@ -103,6 +197,8 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 				foreach ( $item_slugs as $item_slug ) {
 					alg_wpcfh_check_site_key( $item_slug );
 				}
+				wp_safe_redirect( remove_query_arg( array( 'alg_set_site_key', 'alg_set_site_key_all', '_wpnonce', 'wpfkm_nonce' ) ) );
+				exit;
 
 			}
 
@@ -111,16 +207,19 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 		/**
 		 * admin_notice_site_key_status.
 		 *
-		 * @version 1.0.0
+		 * @version 1.0.9
 		 * @since   1.0.0
 		 */
 		function admin_notice_site_key_status() {
 			if (
 				isset( $_GET['page'] ) &&
-				'wpfactory-key-manager' === $_GET['page'] &&
+				'wpfactory-key-manager' === sanitize_text_field( wp_unslash( $_GET['page'] ) ) &&
 				isset( $_GET['item_slug'] )
 			) {
-				$item_slug       = sanitize_text_field( $_GET['item_slug'] );
+				$item_slug       = sanitize_text_field( wp_unslash( $_GET['item_slug'] ) );
+				if ( ! $this->is_allowed_item_slug( $item_slug ) ) {
+					return;
+				}
 				$site_key_status = alg_wpcfh_get_site_key_status( $item_slug );
 				if ( false !== $site_key_status ) {
 					$class   = ( alg_wpcfh_is_site_key_valid( $item_slug ) ? 'notice notice-success is-dismissible' : 'notice notice-error' );
@@ -234,7 +333,7 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 		/**
 		 * get_key_setting_input_html.
 		 *
-		 * @version 1.0.0
+		 * @version 1.0.9
 		 * @since   1.0.0
 		 *
 		 * @param $all_plugins
@@ -246,10 +345,17 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 
 			ob_start();
 			if ( isset( $_GET['item_slug'] ) ) {
-				$item_slug       = sanitize_text_field( $_GET['item_slug'] );
+				$item_slug       = sanitize_text_field( wp_unslash( $_GET['item_slug'] ) );
+				if ( ! $this->is_allowed_item_slug( $item_slug ) ) {
+					$html = ob_get_contents();
+					ob_end_clean();
+
+					return $html;
+				}
 				$key             = alg_wpcfh_get_site_key( $item_slug );
-				$item_type_label = 'plugin' === $_GET['item_type'] ? __( 'Plugin', 'wpfactory-key-manager' ) : __( 'Theme', 'wpfactory-key-manager' );
-				if ( isset( $_GET['item_type'] ) && 'theme' == $_GET['item_type'] ) {
+				$item_type       = ( isset( $_GET['item_type'] ) ? sanitize_key( wp_unslash( $_GET['item_type'] ) ) : '' );
+				$item_type_label = 'plugin' === $item_type ? __( 'Plugin', 'wpfactory-key-manager' ) : __( 'Theme', 'wpfactory-key-manager' );
+				if ( isset( $_GET['item_type'] ) && 'theme' === $item_type ) {
 					$item_label = ( '' != $all_themes[ $item_slug ]->get( 'Name' ) ? $all_themes[ $item_slug ]->get( 'Name' ) : esc_html( $item_slug ) );
 				} else {
 					$plugin_file = $item_slug . '/' . $item_slug . '.php';
@@ -266,6 +372,7 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 						</th>
 						<td>
 							<form method="post">
+								<?php wp_nonce_field( 'wpfkm_set_site_key', 'wpfkm_nonce' ); ?>
 								<input style="min-width:300px;" type="text" name="alg_site_key" id="alg_site_key"
 									   value="<?php echo esc_attr( $key ); ?>">
 								<input type="hidden" name="alg_item_slug" value="<?php echo esc_attr( $item_slug ); ?>">
@@ -298,7 +405,7 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 		/**
 		 * output_admin_menu.
 		 *
-		 * @version 1.0.6
+		 * @version 1.0.9
 		 * @since   1.0.0
 		 *
 		 * @todo    (dev) restyle
@@ -336,7 +443,7 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 					( '' != $item_site_key ?
 						' ' . sprintf(
 							'<a class="button button-secondary" href="%s">%s</a>',
-							esc_url( add_query_arg( array( 'alg_check_item_site_key' => $plugin_slug ) ) ),
+							esc_url( wp_nonce_url( add_query_arg( array( 'alg_check_item_site_key' => $plugin_slug ) ), 'wpfkm_check_item_site_key' ) ),
 							esc_html__( 'Check key', 'wpfactory-key-manager' )
 						) :
 						''
@@ -361,7 +468,7 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 					( '' != $item_site_key ?
 						' ' . sprintf(
 							'<a class="button button-secondary" href="%s">%s</a>',
-							esc_url( add_query_arg( array( 'alg_check_item_site_key' => $theme_slug ) ) ),
+							esc_url( wp_nonce_url( add_query_arg( array( 'alg_check_item_site_key' => $theme_slug ) ), 'wpfkm_check_item_site_key' ) ),
 							esc_html__( 'Check key', 'wpfactory-key-manager' )
 						) :
 						''
@@ -403,7 +510,7 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 			$html .= '<p>' .
 					 sprintf(
 						 '<a class="button button-secondary" style="margin-top:18px;" href="%s">%s</a>',
-						 esc_url( add_query_arg( array( 'alg_update_item_list' => '1' ) ) ),
+						 esc_url( wp_nonce_url( add_query_arg( array( 'alg_update_item_list' => '1' ) ), 'wpfkm_update_item_list' ) ),
 						 esc_html__( 'Update item list manually', 'wpfactory-key-manager' )
 					 ) .
 					 '</p>';
