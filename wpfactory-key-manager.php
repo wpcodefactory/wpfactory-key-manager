@@ -1,4 +1,31 @@
 <?php
+/**
+ * WPFactory Key Manager - Bootstrap.
+ *
+ * @version 1.1.0
+ * @since   1.0.0
+ *
+ * @author  WPFactory
+ */
+
+// Prevent PUC autoload conflicts by loading the full library before Composer classmaps. (e.g. "Discount Rules and Dynamic Pricing for WooCommerce")
+if ( file_exists( __DIR__ . '/includes/lib/plugin-update-checker/plugin-update-checker.php' ) ) {
+	spl_autoload_register(
+		function ( $class ) {
+			if ( 0 !== strpos( $class, 'YahnisElsts\\PluginUpdateChecker\\' ) ) {
+				return;
+			}
+
+			require_once __DIR__ . '/includes/lib/plugin-update-checker/plugin-update-checker.php';
+
+			if ( class_exists( $class, false ) ) {
+				return true;
+			}
+		},
+		true,
+		true
+	);
+}
 
 if ( ! function_exists( 'wpf_key_manager' ) ) {
 
@@ -35,7 +62,7 @@ if ( ! function_exists( 'wpfactory_key_manager' ) ) {
 
 		defined( 'WPFKM_UPDATE_SERVER' ) || define( 'WPFKM_UPDATE_SERVER', 'https://wpfactory.com' );
 
-		defined( 'WPFKM_VERSION' ) || define( 'WPFKM_VERSION', '1.0.9' );
+		defined( 'WPFKM_VERSION' ) || define( 'WPFKM_VERSION', '1.1.0' );
 
 		defined( 'WPFKM_FILE' ) || define( 'WPFKM_FILE', __FILE__ );
 

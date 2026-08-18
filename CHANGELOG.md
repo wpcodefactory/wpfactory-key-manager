@@ -8,6 +8,10 @@
 * `Fixed` for any bug fixes.
 * `Security` in case of vulnerabilities.
 
+## [1.1.0] - 2026-08-18
+### Added
+* Compatibility with 3rd party plugins using the PUC library.
+
 ## [1.0.9] - 2026-07-20
 ### Changed
 * Default HTTP timeout from 3 to 10.
