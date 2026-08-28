@@ -8,6 +8,10 @@
 * `Fixed` for any bug fixes.
 * `Security` in case of vulnerabilities.
 
+## [1.1.1] - 2026-08-28
+### Changed
+* WPFKM_VERSION tp updates.wpfactory.com
+
 ## [1.1.0] - 2026-08-18
 ### Added
 * Compatibility with 3rd party plugins using the PUC library.
