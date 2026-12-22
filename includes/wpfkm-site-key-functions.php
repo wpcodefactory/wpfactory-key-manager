@@ -101,7 +101,7 @@ if ( ! function_exists( 'alg_wpcfh_get_site_key_status_message' ) ) {
 					case 'EMPTY_SITE_KEY':
 						return __( 'No key set.', 'wpfactory-key-manager' ) . ' ' .
 						       sprintf( __( 'To get the key, please visit <a target="_blank" href="%s">your account page at %s</a>.', 'wpfactory-key-manager' ),
-							       WPFKM_ACCOUNT_URL . '/my-account/downloads/', wpfactory_key_manager()->update_server_text );
+							       WPFKM_WEBSITE_URL . '/my-account/downloads/', wpfactory_key_manager()->update_server_text );
 					case 'NO_RESPONSE':
 						return sprintf( __( 'No response from server. Please <a href="%s">try again</a> later.', 'wpfactory-key-manager' ), add_query_arg( 'alg_check_item_site_key', $item_slug ) );
 					case 'SERVER_ERROR':

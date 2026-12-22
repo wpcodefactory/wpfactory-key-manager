@@ -500,7 +500,7 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 				$html .= '<p style="font-style:italic;">' .
 						 sprintf(
 							 __( 'You have no items from %s installed.', 'wpfactory-key-manager' ),
-							 '<a target="_blank" href="' . WPFKM_ACCOUNT_URL . '">' .
+							 '<a target="_blank" href="' . WPFKM_WEBSITE_URL . '">' .
 							 wpfactory_key_manager()->update_server_text .
 							 '</a>'
 						 ) .
