@@ -2,7 +2,7 @@
 /**
  * WPFactory Key Manager - Admin Site Key Functions
  *
- * @version 1.0.0
+ * @version 1.1.2
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -80,7 +80,7 @@ if ( ! function_exists( 'alg_wpcfh_get_site_key_status_message' ) ) {
 	/**
 	 * alg_wpcfh_get_site_key_status_message.
 	 *
-	 * @version       1.0.4
+	 * @version       1.1.2
 	 * @since         1.0.0
 	 *
 	 * @todo    (dev) `SERVER_ERROR`: not used?
@@ -101,7 +101,7 @@ if ( ! function_exists( 'alg_wpcfh_get_site_key_status_message' ) ) {
 					case 'EMPTY_SITE_KEY':
 						return __( 'No key set.', 'wpfactory-key-manager' ) . ' ' .
 						       sprintf( __( 'To get the key, please visit <a target="_blank" href="%s">your account page at %s</a>.', 'wpfactory-key-manager' ),
-							       wpfactory_key_manager()->update_server . '/my-account/downloads/', wpfactory_key_manager()->update_server_text );
+							       WPFKM_ACCOUNT_URL . '/my-account/downloads/', wpfactory_key_manager()->update_server_text );
 					case 'NO_RESPONSE':
 						return sprintf( __( 'No response from server. Please <a href="%s">try again</a> later.', 'wpfactory-key-manager' ), add_query_arg( 'alg_check_item_site_key', $item_slug ) );
 					case 'SERVER_ERROR':

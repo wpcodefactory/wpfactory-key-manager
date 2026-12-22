@@ -2,7 +2,7 @@
 /**
  * WPFactory Key Manager - Bootstrap.
  *
- * @version 1.1.0
+ * @version 1.1.2
  * @since   1.0.0
  *
  * @author  WPFactory
@@ -48,7 +48,7 @@ if ( ! function_exists( 'wpfactory_key_manager' ) ) {
 	/**
 	 * Returns the main instance of WPFKM to prevent the need to use globals.
 	 *
-	 * @version 1.0.4
+	 * @version 1.1.2
 	 * @since   1.0.4
 	 *
 	 * @return void|WPFKM|null
@@ -62,7 +62,9 @@ if ( ! function_exists( 'wpfactory_key_manager' ) ) {
 
 		defined( 'WPFKM_UPDATE_SERVER' ) || define( 'WPFKM_UPDATE_SERVER', 'https://updates.wpfactory.com' );
 
-		defined( 'WPFKM_VERSION' ) || define( 'WPFKM_VERSION', '1.1.1' );
+		defined( 'WPFKM_ACCOUNT_URL' ) || define( 'WPFKM_ACCOUNT_URL', 'https://wpfactory.com' );
+
+		defined( 'WPFKM_VERSION' ) || define( 'WPFKM_VERSION', '1.1.2' );
 
 		defined( 'WPFKM_FILE' ) || define( 'WPFKM_FILE', __FILE__ );
 

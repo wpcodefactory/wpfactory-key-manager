@@ -2,7 +2,7 @@
 /**
  * WPFactory Key Manager - Admin Site Key Manager
  *
- * @version 1.0.9
+ * @version 1.1.2
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -405,7 +405,7 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 		/**
 		 * output_admin_menu.
 		 *
-		 * @version       1.0.9
+		 * @version       1.1.2
 		 * @since         1.0.0
 		 *
 		 * @todo    (dev) restyle
@@ -500,7 +500,7 @@ if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 				$html .= '<p style="font-style:italic;">' .
 						 sprintf(
 							 __( 'You have no items from %s installed.', 'wpfactory-key-manager' ),
-							 '<a target="_blank" href="' . wpfactory_key_manager()->update_server . '">' .
+							 '<a target="_blank" href="' . WPFKM_ACCOUNT_URL . '">' .
 							 wpfactory_key_manager()->update_server_text .
 							 '</a>'
 						 ) .

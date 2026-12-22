@@ -8,6 +8,12 @@
 * `Fixed` for any bug fixes.
 * `Security` in case of vulnerabilities.
 
+## [1.1.2] - 2026-12-22
+### Fixed
+* Customer-facing links now point to `https://wpfactory.com` instead of `https://updates.wpfactory.com`:
+  * Account downloads link in the "No key set" message.
+  * "You have no items from WPFactory.com installed." link on the Key Manager page.
+
 ## [1.1.1] - 2026-08-28
 ### Changed
 * WPFKM_VERSION tp updates.wpfactory.com
