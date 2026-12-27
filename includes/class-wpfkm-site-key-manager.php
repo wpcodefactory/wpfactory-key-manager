@@ -12,6 +12,9 @@ use WPFactory\WPFactory_Admin_Menu\WPFactory_Admin_Menu;
 
 defined( 'ABSPATH' ) || exit;
 
+// WPFKM_WEBSITE_URL, also when the main function comes from an older copy of the library.
+require_once __DIR__ . '/wpfkm-constants.php';
+
 if ( ! class_exists( 'WPFKM_Site_Key_Manager' ) ) :
 
 	class WPFKM_Site_Key_Manager {

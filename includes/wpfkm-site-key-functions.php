@@ -10,6 +10,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// WPFKM_WEBSITE_URL, also when the main function comes from an older copy of the library.
+require_once __DIR__ . '/wpfkm-constants.php';
+
 if ( ! function_exists( 'alg_wpcfh_get_site_key' ) ) {
 	/**
 	 * alg_wpcfh_get_site_key.

@@ -62,7 +62,7 @@ if ( ! function_exists( 'wpfactory_key_manager' ) ) {
 
 		defined( 'WPFKM_UPDATE_SERVER' ) || define( 'WPFKM_UPDATE_SERVER', 'https://updates.wpfactory.com' );
 
-		defined( 'WPFKM_WEBSITE_URL' ) || define( 'WPFKM_WEBSITE_URL', 'https://wpfactory.com' );
+		require_once __DIR__ . '/includes/wpfkm-constants.php';
 
 		defined( 'WPFKM_VERSION' ) || define( 'WPFKM_VERSION', '1.1.2' );
 

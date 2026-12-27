@@ -5,6 +5,7 @@
       "includes"
     ],
     "files": [
+      "includes/wpfkm-constants.php",
       "wpfactory-key-manager.php"
     ]
   },
