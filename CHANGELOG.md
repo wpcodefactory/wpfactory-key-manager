@@ -8,6 +8,10 @@
 * `Fixed` for any bug fixes.
 * `Security` in case of vulnerabilities.
 
+## [1.1.3] - 2026-12-27
+### Fixed
+* Fatal error `Undefined constant "WPFKM_WEBSITE_URL"` on the Plugins and Key Manager screens, on sites where another plugin loads an older version of the library first.
+
 ## [1.1.2] - 2026-12-22
 ### Fixed
 * Customer-facing links now point to `https://wpfactory.com` instead of `https://updates.wpfactory.com`:

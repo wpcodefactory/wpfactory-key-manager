@@ -2,7 +2,7 @@
 /**
  * WPFactory Key Manager - Admin Site Key Functions
  *
- * @version 1.1.2
+ * @version 1.1.3
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
